@@ -1,5 +1,5 @@
 // BH Merece · página do abaixo-assinado
-import { UFS, mascaraTelefone, validarAssinatura } from './validacao.js';
+import { mascaraTelefone, validarAssinatura } from './validacao.js';
 
 const CFG = window.BHM_CONFIG;
 const $ = (s, el = document) => el.querySelector(s);
@@ -169,30 +169,10 @@ async function carregarTransparencia() {
 }
 new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); carregarTransparencia(); } }, { rootMargin: '400px' }).observe($('#depois'));
 
-/* ---------------- formulário: estados, cidades, máscara e rascunho ---------------- */
+/* ---------------- formulário: cidade, máscara e rascunho ---------------- */
 const form = $('#form');
-const selUf = $('#f-uf');
-selUf.innerHTML = Object.entries(UFS).sort((a, b) => a[1][0].localeCompare(b[1][0], 'pt-BR'))
-  .map(([sigla, [nome]]) => `<option value="${sigla}">${nome}</option>`).join('');
-selUf.value = 'MG';
-
-let municipios = null;
-const carregarMunicipios = () => (municipios ??= fetch('data/municipios.json').then((r) => r.json()).catch(() => ({})));
-async function preencherCidades() {
-  const lista = (await carregarMunicipios())[selUf.value] || [];
-  $('#l-cidades').innerHTML = lista.map(([, nome]) => `<option value="${nome.replace(/"/g, '&quot;')}"></option>`).join('');
-}
-async function codigoIbge() {
-  const lista = (await carregarMunicipios())[selUf.value] || [];
-  const alvo = form.elements.cidade.value.trim().toLocaleLowerCase('pt-BR');
-  return lista.find(([, n]) => n.toLocaleLowerCase('pt-BR') === alvo)?.[0] ?? null;
-}
-$('#f-cidade').addEventListener('focus', preencherCidades, { once: true });
-selUf.addEventListener('change', () => {
-  // se a pessoa trocou de estado e a cidade ainda é a sugerida, limpa para ela escolher
-  if (form.elements.cidade.value === 'Belo Horizonte' && selUf.value !== 'MG') form.elements.cidade.value = '';
-  preencherCidades();
-});
+// estado e cidades (só MG e Grande BH) já vêm prontos no HTML
+const codigoIbge = () => Number(form.elements.cidade.selectedOptions[0]?.dataset.ibge) || null;
 
 $('#f-tel').addEventListener('input', (e) => {
   const el = e.target, fim = el.selectionEnd === el.value.length;
@@ -204,7 +184,11 @@ $('#f-tel').addEventListener('input', (e) => {
 const CAMPOS_RASCUNHO = ['nome', 'email', 'telefone', 'uf', 'cidade', 'bairro', 'relacao'];
 {
   const r = ler('bhm_rascunho');
-  if (r) CAMPOS_RASCUNHO.forEach((k) => { if (r[k]) form.elements[k].value = r[k]; });
+  if (r) CAMPOS_RASCUNHO.forEach((k) => {
+    const el = form.elements[k];
+    // num rascunho antigo pode haver uma opção que não existe mais: fica a padrão
+    if (r[k] && (!el.options || [...el.options].some((o) => o.value === r[k]))) el.value = r[k];
+  });
   form.addEventListener('input', () => guardar('bhm_rascunho', Object.fromEntries(CAMPOS_RASCUNHO.map((k) => [k, form.elements[k].value]))));
 }
 
@@ -254,7 +238,7 @@ async function lerForm() {
   const el = form.elements;
   return {
     nome: el.nome.value, email: el.email.value, telefone: el.telefone.value, uf: el.uf.value,
-    cidade: el.cidade.value, municipio_ibge: await codigoIbge(), bairro: el.bairro.value, relacao: el.relacao.value,
+    cidade: el.cidade.value, municipio_ibge: codigoIbge(), bairro: el.bairro.value, relacao: el.relacao.value,
     consentimento_peticao: el.consentimento_peticao.checked,
     consentimento_atualizacoes: el.consentimento_atualizacoes.checked,
     consentimento_brasa: el.consentimento_brasa.checked,
