@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhmerece.brasamov.com.br/sitemap.xml
