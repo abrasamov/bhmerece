@@ -265,13 +265,48 @@
             <div class="campo-duplo">
               <div class="campo">
                 <label for="f-uf">Estado <span class="obr" aria-hidden="true">*</span></label>
-                <select id="f-uf" name="uf" required aria-describedby="e-uf"></select>
+                <select id="f-uf" name="uf" required aria-describedby="e-uf"><option value="MG" selected>Minas Gerais</option></select>
                 <p class="erro" id="e-uf" aria-live="polite"></p>
               </div>
               <div class="campo">
                 <label for="f-cidade">Cidade <span class="obr" aria-hidden="true">*</span></label>
-                <input id="f-cidade" name="cidade" type="text" value="Belo Horizonte" list="l-cidades" autocomplete="address-level2" maxlength="80" required aria-describedby="e-cidade" />
-                <datalist id="l-cidades"></datalist>
+                <!-- as 34 cidades da Região Metropolitana de BH, com o código do IBGE -->
+                <select id="f-cidade" name="cidade" required aria-describedby="e-cidade">
+                  <option value="Baldim" data-ibge="3105004">Baldim</option>
+                  <option value="Belo Horizonte" data-ibge="3106200" selected>Belo Horizonte</option>
+                  <option value="Betim" data-ibge="3106705">Betim</option>
+                  <option value="Brumadinho" data-ibge="3109006">Brumadinho</option>
+                  <option value="Caeté" data-ibge="3110004">Caeté</option>
+                  <option value="Capim Branco" data-ibge="3112505">Capim Branco</option>
+                  <option value="Confins" data-ibge="3117876">Confins</option>
+                  <option value="Contagem" data-ibge="3118601">Contagem</option>
+                  <option value="Esmeraldas" data-ibge="3124104">Esmeraldas</option>
+                  <option value="Florestal" data-ibge="3126000">Florestal</option>
+                  <option value="Ibirité" data-ibge="3129806">Ibirité</option>
+                  <option value="Igarapé" data-ibge="3130101">Igarapé</option>
+                  <option value="Itaguara" data-ibge="3132206">Itaguara</option>
+                  <option value="Itatiaiuçu" data-ibge="3133709">Itatiaiuçu</option>
+                  <option value="Jaboticatubas" data-ibge="3134608">Jaboticatubas</option>
+                  <option value="Juatuba" data-ibge="3136652">Juatuba</option>
+                  <option value="Lagoa Santa" data-ibge="3137601">Lagoa Santa</option>
+                  <option value="Mário Campos" data-ibge="3140159">Mário Campos</option>
+                  <option value="Mateus Leme" data-ibge="3140704">Mateus Leme</option>
+                  <option value="Matozinhos" data-ibge="3141108">Matozinhos</option>
+                  <option value="Nova Lima" data-ibge="3144805">Nova Lima</option>
+                  <option value="Nova União" data-ibge="3136603">Nova União</option>
+                  <option value="Pedro Leopoldo" data-ibge="3149309">Pedro Leopoldo</option>
+                  <option value="Raposos" data-ibge="3153905">Raposos</option>
+                  <option value="Ribeirão das Neves" data-ibge="3154606">Ribeirão das Neves</option>
+                  <option value="Rio Acima" data-ibge="3154804">Rio Acima</option>
+                  <option value="Rio Manso" data-ibge="3155306">Rio Manso</option>
+                  <option value="Sabará" data-ibge="3156700">Sabará</option>
+                  <option value="Santa Luzia" data-ibge="3157807">Santa Luzia</option>
+                  <option value="São Joaquim de Bicas" data-ibge="3162922">São Joaquim de Bicas</option>
+                  <option value="São José da Lapa" data-ibge="3162955">São José da Lapa</option>
+                  <option value="Sarzedo" data-ibge="3165537">Sarzedo</option>
+                  <option value="Taquaraçu de Minas" data-ibge="3168309">Taquaraçu de Minas</option>
+                  <option value="Vespasiano" data-ibge="3171204">Vespasiano</option>
+                </select>
                 <p class="erro" id="e-cidade" aria-live="polite"></p>
               </div>
             </div>
@@ -290,7 +325,6 @@
                 <option value="trabalhador_transporte">Outro trabalhador do transporte</option>
                 <option value="morador_bh">Morador de Belo Horizonte</option>
                 <option value="morador_rmbh">Morador da Região Metropolitana</option>
-                <option value="apoiador_outra_cidade">Apoiador de outra cidade</option>
                 <option value="outro">Outro</option>
               </select>
               <p class="erro" id="e-relacao" aria-live="polite"></p>
@@ -429,6 +463,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js?v=1"></script>
-  <script type="module" src="js/app.js?v=1"></script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
